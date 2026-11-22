@@ -41,15 +41,15 @@ export default function Navigation() {
     <>
       <header
         className={`fixed left-1/2 z-50 -translate-x-1/2 transition-all duration-500 ${
-          isScrolled ? 'top-3 w-[95%] max-w-[1240px]' : 'top-5 w-[94%] max-w-[1180px] md:top-6 md:w-[92%]'
+          isScrolled ? 'top-3 w-[95%] max-w-[1380px]' : 'top-5 w-[94%] max-w-[1340px] md:top-6 md:w-[92%]'
         }`}
       >
         <nav
           aria-label="Main navigation"
           className={`relative rounded-full border backdrop-blur-2xl transition-all duration-500 ${
             isScrolled
-              ? 'border-white/10 bg-[#04101f]/90 px-6 py-2.5 shadow-[0_18px_40px_rgba(0,0,0,0.45)] md:px-10 md:py-3'
-              : 'border-white/15 bg-[#071b32]/70 px-7 py-3 shadow-[0_20px_55px_rgba(0,0,0,0.3)] md:px-11 md:py-3.5'
+              ? 'min-h-[74px] border-white/10 bg-[#04101f]/90 px-6 py-3 shadow-[0_18px_40px_rgba(0,0,0,0.45)] md:min-h-[82px] md:px-10'
+              : 'min-h-[82px] border-white/15 bg-[#071b32]/70 px-7 py-3.5 shadow-[0_20px_55px_rgba(0,0,0,0.3)] md:min-h-[94px] md:px-11 md:py-4'
           }`}
         >
           <div className="flex items-center justify-between">
@@ -99,7 +99,9 @@ export default function Navigation() {
               width={510}
               height={290}
               priority
-              className="h-[58px] w-auto object-contain drop-shadow-[0_0_11px_rgba(233,199,104,0.28)] sm:h-[64px]"
+              className={`w-auto object-contain drop-shadow-[0_0_14px_rgba(233,199,104,0.34)] transition-all duration-500 ${
+                isScrolled ? 'h-[64px] sm:h-[72px]' : 'h-[70px] sm:h-[80px] md:h-[86px]'
+              }`}
             />
           </a>
         </nav>
