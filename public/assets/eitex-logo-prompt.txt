@@ -1,0 +1,8 @@
+Use case: background-extraction.
+Asset type: primary website navigation and hero logo.
+Primary request: Remove the white background from the supplied Eitex Expo logo and produce a clean, high-resolution transparent-background cutout.
+Input image: the supplied Eitex Expo logo is the exact edit target.
+Subject: preserve the complete logo, including the navy "Eitex" lettering, gold "Expo" lettering, location-pin accent, gold and navy flight swooshes, aircraft silhouette, Egyptian skyline and monuments, crescent-like curves, and globe inside the final letter.
+Composition: keep the entire logo fully visible and centered with a close, even transparent margin.
+Constraints: preserve the original brand identity, spelling, proportions, colors, silhouettes, alignment and visual relationships. Remove only the white background. Retain clean antialiased edges and preserve small enclosed white areas that belong to the logo, such as the globe oceans and location pin opening, when visually required. No shadow, no new glow, no border, no redesign, no extra text, no cropping, no checkerboard.
+Output: genuine transparent PNG with alpha.
