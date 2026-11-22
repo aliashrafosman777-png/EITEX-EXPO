@@ -270,6 +270,34 @@ body.menu-open {
   pointer-events: none;
 }
 
+.journey-trail {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.trail-dots {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.trail-dots-glow {
+  stroke: rgb(245 220 138 / 0.3);
+  stroke-width: 10;
+  stroke-dasharray: 1 24;
+}
+
+.trail-dots-core {
+  stroke: #f5dc8a;
+  stroke-width: 5;
+  stroke-dasharray: 1 24;
+}
+
 .exhibition-ticket {
   position: absolute;
   z-index: 10;
@@ -438,17 +466,6 @@ body.menu-open {
   border-radius: 50%;
   background: rgb(27 92 158 / 0.2);
   filter: blur(110px);
-}
-
-.arrival-route {
-  position: absolute;
-  left: -8%;
-  top: 36%;
-  width: 54%;
-  height: 36%;
-  border-top: 1px dashed rgb(223 189 101 / 0.4);
-  border-radius: 50%;
-  transform: rotate(-12deg);
 }
 
 .section-glow {
