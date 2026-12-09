@@ -1,17 +1,29 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { useLanguage } from '@/components/LanguageProvider';
 
 const leftLinks = [
-  { label: 'Discover', href: '#discover' },
-  { label: 'Experiences', href: '#experiences' },
-  { label: 'Programme', href: '#programme' },
-];
+  { key: 'home', href: '/' },
+  { key: 'about', href: '/about' },
+  { key: 'exhibition', href: '/exhibition-halls' },
+] as const;
 
-const rightLinks = [{ label: 'Visit', href: '#visit' }];
+const rightLinks = [
+  { key: 'programme', href: '/workshops' },
+] as const;
+
+const allLinks = [
+  ...leftLinks, ...rightLinks, { key: 'contact', href: '/contact' },
+] as const;
 
 export default function Navigation() {
+  const { language, setLanguage, copy } = useLanguage();
+  const pathname = usePathname();
+  const currentPath = pathname.replace(/\/$/, '') || '/';
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
@@ -35,93 +47,116 @@ export default function Navigation() {
     return () => document.removeEventListener('keydown', closeOnEscape);
   }, []);
 
-  const allLinks = [...leftLinks, ...rightLinks, { label: 'Get updates', href: '#visit' }];
+  const toggleLanguage = () => setLanguage(language === 'en' ? 'ar' : 'en');
+  const languageButton = () => (
+    <button type="button" onClick={toggleLanguage} className="language-switch nav-language-switch" aria-label={copy.nav.switchTo} title={copy.nav.switchTo}>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.8 2.5 4.2 5.5 4.2 9S14.8 18.5 12 21c-2.8-2.5-4.2-5.5-4.2-9S9.2 5.5 12 3Z" /></svg>
+      <span>{language === 'en' ? 'Arabic' : 'الإنجليزية'}</span>
+    </button>
+  );
 
   return (
     <>
       <header
-        className={`fixed left-1/2 z-50 -translate-x-1/2 transition-all duration-500 ${
+        data-scrolled={isScrolled}
+        className={`site-header fixed left-1/2 z-50 -translate-x-1/2 transition-all duration-500 ${
           isScrolled ? 'top-3 w-[95%] max-w-[1380px]' : 'top-5 w-[94%] max-w-[1340px] md:top-6 md:w-[92%]'
         }`}
       >
         <nav
-          aria-label="Main navigation"
-          className={`relative rounded-full border backdrop-blur-2xl transition-all duration-500 ${
+          aria-label={copy.nav.navigation}
+          className={`nav-glass relative rounded-full transition-all duration-500 ${
             isScrolled
-              ? 'min-h-[74px] border-white/10 bg-[#04101f]/90 px-6 py-3 shadow-[0_18px_40px_rgba(0,0,0,0.45)] md:min-h-[82px] md:px-10'
-              : 'min-h-[82px] border-white/15 bg-[#071b32]/70 px-7 py-3.5 shadow-[0_20px_55px_rgba(0,0,0,0.3)] md:min-h-[94px] md:px-11 md:py-4'
+              ? 'nav-glass-scrolled min-h-[74px] px-6 py-3 md:min-h-[82px] md:px-10'
+              : 'min-h-[82px] px-7 py-3.5 md:min-h-[94px] md:px-11 md:py-4'
           }`}
         >
           <div className="flex items-center justify-between">
-            <div className="hidden items-center gap-7 lg:flex xl:gap-9">
+            <div className="hidden items-center gap-7 xl:flex xl:gap-9">
               {leftLinks.map((link) => (
-                <a key={link.href} href={link.href} className="nav-link">
-                  {link.label}
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`nav-link ${currentPath === link.href ? 'nav-link-active' : ''}`}
+                  aria-current={currentPath === link.href ? 'page' : undefined}
+                >
+                  {copy.nav[link.key]}
                   <span aria-hidden="true" />
-                </a>
+                </Link>
               ))}
             </div>
-            <div className="h-8 w-8 lg:hidden" aria-hidden="true" />
+            <div className="h-8 w-8 xl:hidden" aria-hidden="true" />
 
-            <div className="hidden items-center gap-7 lg:flex">
+            <div className="hidden items-center gap-7 xl:flex">
               {rightLinks.map((link) => (
-                <a key={link.href} href={link.href} className="nav-link">
-                  {link.label}
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`nav-link ${currentPath === link.href ? 'nav-link-active' : ''}`}
+                  aria-current={currentPath === link.href ? 'page' : undefined}
+                >
+                  {copy.nav[link.key]}
                   <span aria-hidden="true" />
-                </a>
+                </Link>
               ))}
-              <a href="#visit" className="nav-cta">
-                Get updates
-              </a>
+              <Link href="/contact" className={`nav-cta ${currentPath === '/contact' ? 'nav-cta-active' : ''}`} aria-current={currentPath === '/contact' ? 'page' : undefined}>
+                {copy.nav.contact}
+              </Link>
             </div>
 
-            <button
+            <div className="mobile-nav-actions xl:hidden">
+              <button
               type="button"
-              className="relative z-20 flex h-9 w-9 items-center justify-center text-white lg:hidden"
+              className="relative z-20 flex h-9 w-9 items-center justify-center text-[#102842]"
               onClick={() => setIsOpen((open) => !open)}
-              aria-label={isOpen ? 'Close menu' : 'Open menu'}
+              aria-label={isOpen ? copy.nav.close : copy.nav.open}
               aria-expanded={isOpen}
               aria-controls="mobile-menu"
             >
-              <span className="sr-only">{isOpen ? 'Close menu' : 'Open menu'}</span>
+              <span className="sr-only">{isOpen ? copy.nav.close : copy.nav.open}</span>
               <span className={`hamburger ${isOpen ? 'hamburger-open' : ''}`} aria-hidden="true" />
             </button>
+            </div>
           </div>
 
-          <a
-            href="#top"
-            className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/[0.045] px-3 shadow-[0_0_28px_rgba(223,189,101,0.08)]"
-            aria-label="Eitex Expo home"
+          {languageButton()}
+
+          <Link
+            href="/"
+            className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 rounded-full px-3"
+            aria-label={copy.nav.home}
           >
             <Image
               src="/assets/eitex-logo-transparent-trimmed.png"
-              alt="Eitex Expo"
+              alt={copy.event.name}
               width={510}
               height={290}
               priority
-              className={`w-auto object-contain drop-shadow-[0_0_14px_rgba(233,199,104,0.34)] transition-all duration-500 ${
+              className={`w-auto object-contain drop-shadow-[0_2px_2px_rgba(16,40,66,0.12)] transition-all duration-500 ${
                 isScrolled ? 'h-[64px] sm:h-[72px]' : 'h-[70px] sm:h-[80px] md:h-[86px]'
               }`}
             />
-          </a>
+          </Link>
         </nav>
       </header>
 
       <div
         id="mobile-menu"
-        className={`fixed inset-0 z-40 flex flex-col items-center justify-center gap-8 bg-[#030d19]/98 backdrop-blur-xl transition-all duration-500 lg:hidden ${
+        className={`fixed inset-0 z-40 flex flex-col items-center justify-center gap-8 bg-[#f8f5ed]/95 backdrop-blur-xl transition-all duration-500 xl:hidden ${
           isOpen ? 'visible opacity-100' : 'invisible opacity-0'
         }`}
       >
         {allLinks.map((link, index) => (
-          <a
+          <Link
             key={`${link.href}-${index}`}
             href={link.href}
             onClick={() => setIsOpen(false)}
-            className="font-serif text-3xl text-white transition-colors hover:text-[#dfbd65]"
+            className={`font-serif text-3xl transition-colors hover:text-[#80601d] ${
+              currentPath === link.href ? 'text-[#80601d]' : 'text-[#102842]'
+            }`}
           >
-            {link.label}
-          </a>
+            {copy.nav[link.key]}
+          </Link>
         ))}
       </div>
     </>

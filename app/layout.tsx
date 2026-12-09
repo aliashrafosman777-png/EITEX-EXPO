@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
-import { Inter, Playfair_Display } from 'next/font/google';
+import { cookies } from 'next/headers';
+import { Cairo, Inter, Playfair_Display } from 'next/font/google';
+import SiteChrome from '@/components/SiteChrome';
+import { LanguageProvider } from '@/components/LanguageProvider';
 import './globals.css';
 
 const inter = Inter({
@@ -14,16 +17,35 @@ const playfair = Playfair_Display({
   display: 'swap',
 });
 
-export const metadata: Metadata = {
-  title: 'Eitex Expo | Tourism Exhibition',
-  description:
-    'A tourism exhibition concept connecting destinations, travel professionals, and curious travellers.',
-};
+const cairo = Cairo({
+  variable: '--font-cairo',
+  subsets: ['arabic', 'latin'],
+  display: 'swap',
+});
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export async function generateMetadata(): Promise<Metadata> {
+  const arabic = (await cookies()).get('eitex-language')?.value === 'ar';
+  return arabic ? {
+    title: 'إيتكس ٢٠٢٧ | معرض مصر الدولي للسفر والسياحة',
+    description: 'يجمع إيتكس ٢٠٢٧ شركات السياحة والسفر ومقدمي الخدمات والعملاء والشركاء في القاهرة الجديدة يومي ٢٧ و٢٨ يناير ٢٠٢٧.',
+  } : {
+    title: 'EITEX 2027 | Egypt International Travel & Tourism Expo',
+    description: 'EITEX 2027 brings tourism and travel companies, service providers, customers, and partners together in New Cairo on 27-28 January 2027.',
+  };
+}
+
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const language = (await cookies()).get('eitex-language')?.value === 'ar' ? 'ar' : 'en';
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
-      <body>{children}</body>
+    <html
+      lang={language}
+      dir={language === 'ar' ? 'rtl' : 'ltr'}
+      className={`${inter.variable} ${playfair.variable} ${cairo.variable}`}
+      data-scroll-behavior="smooth"
+    >
+      <body>
+        <LanguageProvider initialLanguage={language}><SiteChrome>{children}</SiteChrome></LanguageProvider>
+      </body>
     </html>
   );
 }
