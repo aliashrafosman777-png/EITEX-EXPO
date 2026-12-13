@@ -47,7 +47,12 @@ export default function ExhibitionHallsPage() {
           <div className="sponsor-grid mt-14">
             {data.sponsorshipPackages.map((item) => (
               <article key={item.name}>
-                <p>{item.availability}</p><h3>{item.name}</h3><strong>{item.price}</strong><span>{item.area}</span>
+                <h3>{item.name}</h3>
+                <strong>{item.price}</strong>
+                <p className="sponsor-details">
+                  <span>{item.area}</span>{' '}
+                  <span className="sponsor-availability">{item.availability}</span>
+                </p>
               </article>
             ))}
           </div>
