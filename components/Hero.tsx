@@ -57,7 +57,7 @@ export default function Hero() {
               <p className="ticket-title">{event.fullName}</p>
               <p className="ticket-subtitle">{event.dates}</p>
               <div className="ticket-meta">
-                <span>{home.location}<strong>{home.newCairo}</strong></span>
+                <span>{home.location}<strong>{event.district}</strong></span>
                 <span>{home.venue}<strong>{home.triumph}</strong></span>
                 <span>{home.hall}<strong>{home.monaco}</strong></span>
               </div>
@@ -65,7 +65,7 @@ export default function Hero() {
             <div className="ticket-stub">
               <div className="barcode" aria-hidden="true" />
               <strong>{event.name}</strong>
-              <span dir="ltr">270127</span>
+              <span dir="ltr">{event.ticketCode}</span>
             </div>
           </motion.div>
         </div>

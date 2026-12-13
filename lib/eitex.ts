@@ -1,9 +1,13 @@
+const district = 'Heliopolis';
+
 export const eventDetails = {
   name: 'EITEX 2027',
   fullName: 'Egypt International Travel & Tourism Expo',
-  dates: '27-28 January 2027',
+  dates: '26-27 January 2027',
+  ticketCode: '260127',
   venue: 'Monaco Hall, Triumph Hotel',
-  city: 'New Cairo, Egypt',
+  district,
+  city: `${district}, Egypt`,
   organizer: 'Planet Media Hub',
   organizerTagline: 'We Create Impact',
   phone: '01201319374',

@@ -5,11 +5,13 @@ import {
   targetFigures, targetFiguresNote, targetSectors, whyEitex, workshopTopics,
 } from '@/lib/eitex';
 
+const arabicDistrict = 'مصر الجديدة';
+
 export const en = {
   nav: { home: 'Home', about: 'About', exhibition: 'Exhibition', programme: 'Programme', contact: 'Contact', navigation: 'Main navigation', open: 'Open menu', close: 'Close menu', switchTo: 'Switch to Arabic' },
   event: eventDetails,
   home: {
-    heroTitle: 'Egypt International', heroTravel: 'Travel & Tourism', heroExpo: 'Expo', explore: 'Explore the exhibition', viewProgramme: 'View the programme', date: 'Date', venue: 'Venue', location: 'Location', hall: 'Hall', newCairo: 'New Cairo', triumph: 'Triumph Hotel', monaco: 'Monaco', scroll: 'Follow the journey', scrollLabel: 'Scroll to discover EITEX',
+    heroTitle: 'Egypt International', heroTravel: 'Travel & Tourism', heroExpo: 'Expo', explore: 'Explore the exhibition', viewProgramme: 'View the programme', date: 'Date', venue: 'Venue', location: 'Location', hall: 'Hall', triumph: 'Triumph Hotel', monaco: 'Monaco', scroll: 'Follow the journey', scrollLabel: 'Scroll to discover EITEX',
     aboutEyebrow: 'About EITEX', aboutTitle: 'One platform for the business and public sides of travel.', aboutLink: 'Discover our vision and mission',
     modelEyebrow: 'Exhibition model', modelTitle: 'Business meets the travelling public.', sectorsEyebrow: 'Target sectors',
     programmeEyebrow: 'Professional programme', programmeTitle: 'Knowledge, connections, and new opportunities.', programmeDescription: 'EITEX brings experts and specialists together to discuss the key issues and trends shaping tourism and travel.', programmeLink: 'Explore the full programme', workshops: 'Workshops & conferences', networking: 'B2B meetings & networking', sideEvents: 'Side events',
@@ -19,15 +21,25 @@ export const en = {
   exhibitionPage: { sectors: 'Target sectors', sectorsTitle: 'Eight connected parts of the travel economy.', benefits: 'Participation benefits', benefitsTitle: 'Turn presence into opportunity.', rates: 'Exhibition space & participation rates', ratesTitle: 'Choose the space that fits your presence.', sponsors: 'Sponsorship packages', sponsorsTitle: 'Four levels of partnership.', ask: 'Ask about participation' },
   workshopsPage: { themes: 'Programme themes', themesTitle: 'Five priorities for a changing industry.', networking: 'B2B meetings & networking', networkingTitle: 'Dedicated space for useful business conversations.', networkingDescription: 'A professional area for bilateral meetings and communication between participating and visiting companies.', events: 'Side events', eventsTitle: 'More ways to meet, launch, and connect.', join: 'Join the professional programme at EITEX.', contact: 'Contact Planet Media Hub' },
   contactPage: { eyebrow: 'Contact the organizer', title: 'Every great journey begins with a conversation.', description: 'Whether you want to exhibit, partner, or explore the event, we would love to hear from you.', when: 'When', where: 'Where', call: 'Prefer to call?', formEyebrow: 'Begin the conversation', formTitle: 'Tell us how you would like to take part.', formCaption: 'Share a few details and the EITEX team will follow up with you.', name: 'Name', company: 'Company', position: 'Position', phone: 'Phone number', email: 'Work email', sector: 'Sector', message: 'Message', namePlaceholder: 'Your name', companyPlaceholder: 'Your company', positionPlaceholder: 'Your position', phonePlaceholder: '+20 100 000 0000', emailPlaceholder: 'you@company.com', sectorPlaceholder: 'Select your sector', messagePlaceholder: 'Tell us about your enquiry, goals, or participation plans…', send: 'Send enquiry', sending: 'Sending…', privacy: 'We will use your details to respond to this enquiry.', success: 'Thank you. Your enquiry has been received. Our team will be in touch.', error: 'Your enquiry could not be sent. Please check the details and try again.', wait: 'Please wait a few minutes before sending another enquiry.', formLabel: 'EITEX enquiry form' },
-  footer: { newCairo: 'New Cairo', headline: 'Meet the world.', emphasis: 'Make connections.', getInTouch: 'Get in touch' },
+  footer: { headline: 'Meet the world.', emphasis: 'Make connections.', getInTouch: 'Get in touch' },
   data: { aboutEitex, exhibitionModel, networkingPoints, organizerDescription, partnerStatusNote, participationBenefits, participationRates, participationRatesNote, proposedPartners, sideEvents, sponsorshipNote, sponsorshipPackages, targetAudience, targetFigures, targetFiguresNote, targetSectors, whyEitex, workshopTopics },
 };
 
 export const ar: typeof en = {
   nav: { home: 'الرئيسية', about: 'عن المعرض', exhibition: 'المعرض', programme: 'البرنامج', contact: 'تواصل معنا', navigation: 'التنقل الرئيسي', open: 'افتح القائمة', close: 'أغلق القائمة', switchTo: 'التبديل إلى الإنجليزية' },
-  event: { name: 'إيتكس ٢٠٢٧', fullName: 'معرض مصر الدولي للسفر والسياحة', dates: '٢٧–٢٨ يناير ٢٠٢٧', venue: 'قاعة موناكو، فندق تريومف', city: 'القاهرة الجديدة، مصر', organizer: 'بلانيت ميديا هب', organizerTagline: 'نصنع التأثير', phone: eventDetails.phone, phoneHref: eventDetails.phoneHref },
+  event: {
+    ...eventDetails,
+    name: 'إيتكس ٢٠٢٧',
+    fullName: 'معرض مصر الدولي للسفر والسياحة',
+    dates: '٢٦–٢٧ يناير ٢٠٢٧',
+    venue: 'قاعة موناكو، فندق تريومف',
+    district: arabicDistrict,
+    city: `${arabicDistrict}، مصر`,
+    organizer: 'بلانيت ميديا هب',
+    organizerTagline: 'نصنع التأثير',
+  },
   home: {
-    heroTitle: 'معرض مصر الدولي', heroTravel: 'للسفر والسياحة', heroExpo: '', explore: 'استكشف المعرض', viewProgramme: 'اطلع على البرنامج', date: 'الموعد', venue: 'المكان', location: 'الموقع', hall: 'القاعة', newCairo: 'القاهرة الجديدة', triumph: 'فندق تريومف', monaco: 'موناكو', scroll: 'تابع الرحلة', scrollLabel: 'انتقل لاكتشاف إيتكس',
+    heroTitle: 'معرض مصر الدولي', heroTravel: 'للسفر والسياحة', heroExpo: '', explore: 'استكشف المعرض', viewProgramme: 'اطلع على البرنامج', date: 'الموعد', venue: 'المكان', location: 'الموقع', hall: 'القاعة', triumph: 'فندق تريومف', monaco: 'موناكو', scroll: 'تابع الرحلة', scrollLabel: 'انتقل لاكتشاف إيتكس',
     aboutEyebrow: 'عن إيتكس', aboutTitle: 'منصة واحدة تجمع قطاع الأعمال والجمهور في عالم السفر.', aboutLink: 'تعرف على رؤيتنا ورسالتنا',
     modelEyebrow: 'نموذج المعرض', modelTitle: 'حيث يلتقي قطاع الأعمال بجمهور المسافرين.', sectorsEyebrow: 'القطاعات المستهدفة',
     programmeEyebrow: 'البرنامج المهني', programmeTitle: 'معرفة وعلاقات وفرص جديدة.', programmeDescription: 'يجمع إيتكس الخبراء والمتخصصين لمناقشة أبرز القضايا والاتجاهات التي تشكل مستقبل السياحة والسفر.', programmeLink: 'استكشف البرنامج كاملًا', workshops: 'ورش العمل والمؤتمرات', networking: 'اللقاءات المهنية والتواصل', sideEvents: 'الفعاليات المصاحبة',
@@ -37,7 +49,7 @@ export const ar: typeof en = {
   exhibitionPage: { sectors: 'القطاعات المستهدفة', sectorsTitle: 'ثمانية قطاعات مترابطة في منظومة السفر والسياحة.', benefits: 'مزايا المشاركة', benefitsTitle: 'حوّل حضورك إلى فرصة.', rates: 'مساحات العرض وأسعار المشاركة', ratesTitle: 'اختر المساحة التي تناسب حضورك.', sponsors: 'باقات الرعاية', sponsorsTitle: 'أربع مستويات للشراكة.', ask: 'استفسر عن المشاركة' },
   workshopsPage: { themes: 'محاور البرنامج', themesTitle: 'خمس أولويات لقطاع دائم التطور.', networking: 'لقاءات الأعمال والتواصل', networkingTitle: 'مساحة مخصصة لحوارات مهنية مثمرة.', networkingDescription: 'منطقة احترافية للقاءات الثنائية والتواصل بين الشركات المشاركة والشركات الزائرة.', events: 'الفعاليات المصاحبة', eventsTitle: 'فرص أكثر للقاء والإطلاق والتواصل.', join: 'انضم إلى البرنامج المهني في إيتكس.', contact: 'تواصل مع بلانيت ميديا هب' },
   contactPage: { eyebrow: 'تواصل مع المنظم', title: 'كل رحلة رائعة تبدأ بمحادثة.', description: 'سواء كنت ترغب في العرض أو الشراكة أو استكشاف الحدث، يسعدنا التواصل معك.', when: 'الموعد', where: 'المكان', call: 'تفضل الاتصال؟', formEyebrow: 'لنبدأ الحوار', formTitle: 'أخبرنا كيف ترغب في المشاركة.', formCaption: 'شاركنا بعض التفاصيل وسيتواصل معك فريق إيتكس.', name: 'الاسم', company: 'الشركة', position: 'المنصب', phone: 'رقم الهاتف', email: 'البريد الإلكتروني للعمل', sector: 'القطاع', message: 'الرسالة', namePlaceholder: 'اكتب اسمك', companyPlaceholder: 'اسم شركتك', positionPlaceholder: 'منصبك', phonePlaceholder: '+٢٠ ١٠٠ ٠٠٠ ٠٠٠٠', emailPlaceholder: 'بريدك الإلكتروني', sectorPlaceholder: 'اختر قطاعك', messagePlaceholder: 'حدثنا عن استفسارك وأهدافك وخطط مشاركتك…', send: 'أرسل الاستفسار', sending: 'جارٍ الإرسال…', privacy: 'سنستخدم بياناتك للرد على هذا الاستفسار فقط.', success: 'شكرًا لك. وصلنا استفسارك وسيتواصل معك فريقنا قريبًا.', error: 'تعذر إرسال استفسارك. راجع البيانات وحاول مرة أخرى.', wait: 'يرجى الانتظار بضع دقائق قبل إرسال استفسار آخر.', formLabel: 'نموذج الاستفسار عن إيتكس' },
-  footer: { newCairo: 'القاهرة الجديدة', headline: 'التقِ بالعالم.', emphasis: 'واصنع الروابط.', getInTouch: 'تواصل معنا' },
+  footer: { headline: 'التقِ بالعالم.', emphasis: 'واصنع الروابط.', getInTouch: 'تواصل معنا' },
   data: {
     aboutEitex: {
       points: ['معرض تجاري يجمع الشركات والمؤسسات العاملة في القطاع.', 'مساحة للتواصل المباشر مع الجمهور وعرض الخدمات والبرامج السياحية.', 'برنامج مهني يضم ورش عمل ومحاضرات ولقاءات بين الشركات.'],

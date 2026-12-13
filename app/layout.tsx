@@ -3,6 +3,7 @@ import { cookies } from 'next/headers';
 import { Cairo, Inter, Playfair_Display } from 'next/font/google';
 import SiteChrome from '@/components/SiteChrome';
 import { LanguageProvider } from '@/components/LanguageProvider';
+import { siteCopy } from '@/lib/site-copy';
 import './globals.css';
 
 const inter = Inter({
@@ -25,12 +26,13 @@ const cairo = Cairo({
 
 export async function generateMetadata(): Promise<Metadata> {
   const arabic = (await cookies()).get('eitex-language')?.value === 'ar';
+  const { event } = siteCopy[arabic ? 'ar' : 'en'];
   return arabic ? {
     title: 'إيتكس ٢٠٢٧ | معرض مصر الدولي للسفر والسياحة',
-    description: 'يجمع إيتكس ٢٠٢٧ شركات السياحة والسفر ومقدمي الخدمات والعملاء والشركاء في القاهرة الجديدة يومي ٢٧ و٢٨ يناير ٢٠٢٧.',
+    description: `يجمع إيتكس ٢٠٢٧ شركات السياحة والسفر ومقدمي الخدمات والعملاء والشركاء في ${event.district} بتاريخ ${event.dates}.`,
   } : {
     title: 'EITEX 2027 | Egypt International Travel & Tourism Expo',
-    description: 'EITEX 2027 brings tourism and travel companies, service providers, customers, and partners together in New Cairo on 27-28 January 2027.',
+    description: `EITEX 2027 brings tourism and travel companies, service providers, customers, and partners together in ${event.district} on ${event.dates}.`,
   };
 }
 

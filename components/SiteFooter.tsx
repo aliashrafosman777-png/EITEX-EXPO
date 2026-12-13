@@ -20,7 +20,7 @@ export default function SiteFooter() {
       <div className="site-container footer-inner">
         <div className="footer-intro">
           <div>
-            <p className="footer-kicker">{event.name} <span aria-hidden="true">/</span> {footer.newCairo}</p>
+            <p className="footer-kicker">{event.name} <span aria-hidden="true">/</span> {event.district}</p>
             <h2>{footer.headline}<br /><em>{footer.emphasis}</em></h2>
           </div>
           <Link href="/contact" className="footer-contact">{footer.getInTouch}</Link>
