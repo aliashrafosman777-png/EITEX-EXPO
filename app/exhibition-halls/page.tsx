@@ -49,6 +49,7 @@ export default function ExhibitionHallsPage() {
               <article key={item.name}>
                 <h3>{item.name}</h3>
                 <strong>{item.price}</strong>
+                <p className="sponsor-description">{item.description}</p>
                 <p className="sponsor-details">
                   <span>{item.area}</span>{' '}
                   <span className="sponsor-availability">{item.availability}</span>

@@ -141,10 +141,34 @@ export const participationRatesNote =
   'All prices include partitions and fittings. Final fitting details are determined according to the selected area and contract terms.';
 
 export const sponsorshipPackages = [
-  { name: 'Gold sponsor', price: 'EGP 120,000', area: '9 m² stand', availability: '3 sponsors' },
-  { name: 'Silver sponsor', price: 'EGP 150,000', area: '12 m² stand', availability: '2 sponsors only' },
-  { name: 'Diamond sponsor', price: 'EGP 200,000', area: '15 m² stand', availability: '1 sponsor only' },
-  { name: 'Main sponsor', price: 'EGP 300,000', area: '18 m² stand', availability: '1 sponsor only' },
+  {
+    name: 'Gold sponsor',
+    price: 'EGP 120,000',
+    description: 'A compact stand to showcase your travel offers and meet visitors.',
+    area: '9 m² stand',
+    availability: '3 sponsors',
+  },
+  {
+    name: 'Silver sponsor',
+    price: 'EGP 150,000',
+    description: 'More room to present your services and talk with potential customers.',
+    area: '12 m² stand',
+    availability: '2 sponsors only',
+  },
+  {
+    name: 'Diamond sponsor',
+    price: 'EGP 200,000',
+    description: 'A larger stand for product demonstrations and conversations with potential partners.',
+    area: '15 m² stand',
+    availability: '1 sponsor only',
+  },
+  {
+    name: 'Main sponsor',
+    price: 'EGP 300,000',
+    description: 'The largest sponsorship stand, with room to present a wider range of services.',
+    area: '18 m² stand',
+    availability: '1 sponsor only',
+  },
 ];
 
 export const sponsorshipNote =
