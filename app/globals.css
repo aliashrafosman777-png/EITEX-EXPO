@@ -1262,7 +1262,7 @@ html[dir='rtl'] .nav-language-switch { right: auto; left: calc(50% + 101px); }
 .model-code {
   color: var(--gold-bright) !important;
   font-family: var(--font-playfair), serif;
-  font-size: clamp(3.5rem, 7vw, 6.5rem) !important;
+  font-size: var(--model-code-size, clamp(3.5rem, 7vw, 6.5rem)) !important;
   line-height: 0.8 !important;
 }
 
@@ -2153,6 +2153,99 @@ html[dir='rtl'] .lead-aside-details a[dir='ltr'] { text-align: right; }
   html[dir='rtl'] .home-journey .journey-panel > .site-container { padding-right: 80px; }
 }
 @media (max-width: 767px) {
-  .audience-grid article, .sector-grid article { min-height: 10rem; padding: 1.3rem; }
+  :is(.model-grid, .target-grid, .statement-grid, .audience-grid, .sector-grid,
+    .sector-marquee, .programme-stack, .rate-grid, .sponsor-grid, .partner-row,
+    .benefit-list, .topic-list, .event-facts, .finale-details, .lead-aside-details) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :is(.model-grid, .target-grid, .statement-grid, .audience-grid, .sector-grid,
+    .sector-marquee, .programme-stack, .rate-grid, .sponsor-grid, .partner-row,
+    .benefit-list, .topic-list, .event-facts, .finale-details, .lead-aside-details) > * {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* A single card in the final row uses the full width. */
+  :is(.programme-stack, .rate-grid, .partner-row, .topic-list, .finale-details,
+    .lead-aside-details) > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .model-card {
+    --model-code-size: clamp(1.65rem, 6.5vw, 3rem);
+    min-height: 0;
+    padding: clamp(0.65rem, 3.2vw, 1.5rem);
+  }
+  .model-card h3 { margin-top: 1rem; font-size: clamp(0.875rem, 3.7vw, 1.2rem); line-height: 1.35; }
+  .model-card p:last-child { margin-top: 0.6rem; font-size: clamp(0.8125rem, 3.35vw, 1rem); line-height: 1.55; }
+
+  .target-card { min-height: 8.25rem; gap: 0.65rem; padding: clamp(0.65rem, 3.2vw, 1.5rem); }
+  .target-card strong { font-size: clamp(1.5rem, 25cqi, 3.5rem); }
+  .target-card span { font-size: clamp(0.8125rem, 3.35vw, 0.92rem); }
+
+  .statement-card { min-height: 0; gap: 0.85rem; justify-content: flex-start; padding: clamp(1rem, 4vw, 2rem); }
+  .statement-card .eyebrow { margin-bottom: 0; }
+  .statement-card h2 { font-size: clamp(1.05rem, 4.35vw, 1.8rem); line-height: 1.35; }
+
+  :is(.audience-grid, .sector-grid) article { min-height: 8.5rem; gap: 1rem; padding: clamp(0.85rem, 4vw, 1.3rem); }
+  :is(.audience-grid, .sector-grid, .topic-list) h3 { font-size: clamp(0.9375rem, 4vw, 1.2rem); }
+  .sector-marquee { column-gap: 0.6rem; }
+  .sector-pill {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 0.35rem;
+    font-size: clamp(0.8125rem, 3.5vw, 1rem);
+    line-height: 1.45;
+  }
+  .sector-pill span { min-width: 0; white-space: nowrap; }
+
+  .programme-stack, .rate-grid, .sponsor-grid { gap: 0.65rem; }
+  .programme-block { padding: clamp(0.65rem, 3vw, 1.2rem); }
+  .programme-block .card-index { font-size: 0.75rem; letter-spacing: 0.04em; }
+  .programme-block ul { gap: 0.6rem; margin-top: 0.85rem; }
+  .programme-block li { font-size: 0.8125rem; padding-inline-start: 0.75rem; padding-inline-end: 0; }
+  .programme-block li::before { left: auto; inset-inline-start: 0; width: 4px; height: 4px; }
+
+  .rate-grid article { min-height: 6.75rem; gap: 0.8rem; padding: clamp(0.75rem, 3.75vw, 1.4rem); }
+  .rate-grid strong { font-size: clamp(1.15rem, 5vw, 1.8rem); }
+  .sponsor-grid article { min-height: 0; padding: clamp(0.75rem, 3.5vw, 1.4rem); }
+  .sponsor-grid h3 { font-size: clamp(0.9375rem, 4vw, 1.3rem); }
+  .sponsor-grid strong { font-size: clamp(1.1rem, 4.6vw, 1.7rem); }
+  .sponsor-description, .sponsor-details { font-size: 0.8125rem; }
+  .partner-row > div { padding: clamp(0.75rem, 3.5vw, 1.4rem); }
+  .partner-row strong { font-size: 0.95rem; }
+
+  .benefit-list > div {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 0.5rem;
+    padding: 0.85rem;
+  }
+  .benefit-list p { font-size: 0.875rem; }
+  .topic-list { column-gap: 0.6rem; }
+  .topic-list article {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 0.5rem;
+    padding: 0.85rem;
+  }
+  .benefit-list span { margin-top: 0.2em; }
+
+  .event-facts > div, .finale-details > div, .lead-aside-details > div {
+    align-content: start;
+    padding: 0.75rem;
+  }
+  .event-facts > div + div {
+    border: 0;
+    border-inline-start: 1px solid rgb(255 255 255 / 0.16);
+  }
+  .finale-details > div:nth-child(even) { border-inline-start: 1px solid rgb(255 255 255 / 0.15); }
+  .finale-details > div:nth-child(n + 3) { border-top: 1px solid rgb(255 255 255 / 0.15); }
+  .lead-aside-details > div { grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
+  .lead-aside-details > div:nth-child(even) { border-inline-start: 1px solid #e8d4a03d; }
+
   .lead-glass { backdrop-filter: blur(24px) saturate(1.35); -webkit-backdrop-filter: blur(24px) saturate(1.35); }
 }

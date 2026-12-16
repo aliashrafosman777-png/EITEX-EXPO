@@ -19,7 +19,7 @@ export default function AboutPage() {
 
       <section className="content-section section-light bg-[#f4f0e7] text-[#102842]">
         <div className="site-container">
-          <div className="grid gap-px overflow-hidden rounded-[2rem] border border-[#102842]/15 bg-[#102842]/15 lg:grid-cols-2">
+          <div className="statement-grid grid gap-px overflow-hidden rounded-[2rem] border border-[#102842]/15 bg-[#102842]/15 lg:grid-cols-2">
             <article className="statement-card">
               <p className="eyebrow mb-5">{page.vision}</p>
               <h2>{data.aboutEitex.vision}</h2>
