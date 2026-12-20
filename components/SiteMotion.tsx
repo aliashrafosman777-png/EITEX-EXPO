@@ -6,6 +6,7 @@ import { useEffect } from 'react';
 const cardSelector = [
   '.rate-grid article',
   '.sponsor-grid article',
+  '.sponsor-logo-card',
   '.sector-grid article',
   '.audience-grid article',
   '.statement-card',

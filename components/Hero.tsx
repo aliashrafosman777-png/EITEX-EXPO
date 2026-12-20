@@ -58,8 +58,7 @@ export default function Hero() {
               <p className="ticket-subtitle">{event.dates}</p>
               <div className="ticket-meta">
                 <span>{home.location}<strong>{event.district}</strong></span>
-                <span>{home.venue}<strong>{home.triumph}</strong></span>
-                <span>{home.hall}<strong>{home.monaco}</strong></span>
+                <span>{home.venue}<strong>{event.venue}</strong></span>
               </div>
             </div>
             <div className="ticket-stub">

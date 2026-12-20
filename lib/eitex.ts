@@ -5,7 +5,7 @@ export const eventDetails = {
   fullName: 'Egypt International Travel & Tourism Expo',
   dates: '26-27 January 2027',
   ticketCode: '260127',
-  venue: 'Monaco Hall, Triumph Hotel',
+  venue: 'Triumph Hotel',
   district,
   city: `${district}, Egypt`,
   organizer: 'Planet Media Hub',

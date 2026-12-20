@@ -14,6 +14,7 @@ const leftLinks = [
 
 const rightLinks = [
   { key: 'programme', href: '/workshops' },
+  { key: 'sponsor', href: '/sponsor' },
 ] as const;
 
 const allLinks = [
@@ -142,15 +143,17 @@ export default function Navigation() {
 
       <div
         id="mobile-menu"
-        className={`fixed inset-0 z-40 flex flex-col items-center justify-center gap-8 bg-[#f8f5ed]/95 backdrop-blur-xl transition-all duration-500 xl:hidden ${
+        className={`fixed inset-0 z-40 flex flex-col items-center gap-5 overflow-y-auto bg-[#f8f5ed]/95 px-6 pt-28 pb-8 backdrop-blur-xl transition-all duration-500 sm:gap-8 xl:hidden ${
           isOpen ? 'visible opacity-100' : 'invisible opacity-0'
         }`}
       >
-        {allLinks.map((link, index) => (
+        <div className="my-auto flex flex-col items-center gap-5 sm:gap-8">
+        {allLinks.map((link) => (
           <Link
-            key={`${link.href}-${index}`}
+            key={link.href}
             href={link.href}
             onClick={() => setIsOpen(false)}
+            aria-current={currentPath === link.href ? 'page' : undefined}
             className={`font-serif text-3xl transition-colors hover:text-[#80601d] ${
               currentPath === link.href ? 'text-[#80601d]' : 'text-[#102842]'
             }`}
@@ -158,6 +161,7 @@ export default function Navigation() {
             {copy.nav[link.key]}
           </Link>
         ))}
+        </div>
       </div>
     </>
   );

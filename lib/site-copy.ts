@@ -8,10 +8,10 @@ import {
 const arabicDistrict = 'مصر الجديدة';
 
 export const en = {
-  nav: { home: 'Home', about: 'About', exhibition: 'Exhibition', programme: 'Programme', contact: 'Contact', navigation: 'Main navigation', open: 'Open menu', close: 'Close menu', switchTo: 'Switch to Arabic' },
+  nav: { home: 'Home', about: 'About', exhibition: 'Exhibition', programme: 'Programme', sponsor: 'Sponsor', contact: 'Contact', navigation: 'Main navigation', open: 'Open menu', close: 'Close menu', switchTo: 'Switch to Arabic' },
   event: eventDetails,
   home: {
-    heroTitle: 'Egypt International', heroTravel: 'Travel & Tourism', heroExpo: 'Expo', explore: 'Explore the exhibition', viewProgramme: 'View the programme', date: 'Date', venue: 'Venue', location: 'Location', hall: 'Hall', triumph: 'Triumph Hotel', monaco: 'Monaco', scroll: 'Follow the journey', scrollLabel: 'Scroll to discover EITEX',
+    heroTitle: 'Egypt International', heroTravel: 'Travel & Tourism', heroExpo: 'Expo', explore: 'Explore the exhibition', viewProgramme: 'View the programme', date: 'Date', venue: 'Venue', location: 'Location', scroll: 'Follow the journey', scrollLabel: 'Scroll to discover EITEX',
     aboutEyebrow: 'About EITEX', aboutTitle: 'One platform for the business and public sides of travel.', aboutLink: 'Discover our vision and mission',
     modelEyebrow: 'Exhibition model', modelTitle: 'Business meets the travelling public.', sectorsEyebrow: 'Target sectors',
     programmeEyebrow: 'Professional programme', programmeTitle: 'Knowledge, connections, and new opportunities.', programmeDescription: 'EITEX brings experts and specialists together to discuss the key issues and trends shaping tourism and travel.', programmeLink: 'Explore the full programme', workshops: 'Workshops & conferences', networking: 'B2B meetings & networking', sideEvents: 'Side events',
@@ -26,20 +26,20 @@ export const en = {
 };
 
 export const ar: typeof en = {
-  nav: { home: 'الرئيسية', about: 'عن المعرض', exhibition: 'المعرض', programme: 'البرنامج', contact: 'تواصل معنا', navigation: 'التنقل الرئيسي', open: 'افتح القائمة', close: 'أغلق القائمة', switchTo: 'التبديل إلى الإنجليزية' },
+  nav: { home: 'الرئيسية', about: 'عن المعرض', exhibition: 'المعرض', programme: 'البرنامج', sponsor: 'الرعاية', contact: 'تواصل معنا', navigation: 'التنقل الرئيسي', open: 'افتح القائمة', close: 'أغلق القائمة', switchTo: 'التبديل إلى الإنجليزية' },
   event: {
     ...eventDetails,
     name: 'إيتكس ٢٠٢٧',
     fullName: 'معرض مصر الدولي للسفر والسياحة',
     dates: '٢٦–٢٧ يناير ٢٠٢٧',
-    venue: 'قاعة موناكو، فندق تريومف',
+    venue: 'فندق تريومف',
     district: arabicDistrict,
     city: `${arabicDistrict}، مصر`,
     organizer: 'بلانيت ميديا هب',
     organizerTagline: 'نصنع التأثير',
   },
   home: {
-    heroTitle: 'معرض مصر الدولي', heroTravel: 'للسفر والسياحة', heroExpo: '', explore: 'استكشف المعرض', viewProgramme: 'اطلع على البرنامج', date: 'الموعد', venue: 'المكان', location: 'الموقع', hall: 'القاعة', triumph: 'فندق تريومف', monaco: 'موناكو', scroll: 'تابع الرحلة', scrollLabel: 'انتقل لاكتشاف إيتكس',
+    heroTitle: 'معرض مصر الدولي', heroTravel: 'للسفر والسياحة', heroExpo: '', explore: 'استكشف المعرض', viewProgramme: 'اطلع على البرنامج', date: 'الموعد', venue: 'المكان', location: 'الموقع', scroll: 'تابع الرحلة', scrollLabel: 'انتقل لاكتشاف إيتكس',
     aboutEyebrow: 'عن إيتكس', aboutTitle: 'منصة واحدة تجمع قطاع الأعمال والجمهور في عالم السفر.', aboutLink: 'تعرف على رؤيتنا ورسالتنا',
     modelEyebrow: 'نموذج المعرض', modelTitle: 'حيث يلتقي قطاع الأعمال بجمهور المسافرين.', sectorsEyebrow: 'القطاعات المستهدفة',
     programmeEyebrow: 'البرنامج المهني', programmeTitle: 'معرفة وعلاقات وفرص جديدة.', programmeDescription: 'يجمع إيتكس الخبراء والمتخصصين لمناقشة أبرز القضايا والاتجاهات التي تشكل مستقبل السياحة والسفر.', programmeLink: 'استكشف البرنامج كاملًا', workshops: 'ورش العمل والمؤتمرات', networking: 'اللقاءات المهنية والتواصل', sideEvents: 'الفعاليات المصاحبة',
