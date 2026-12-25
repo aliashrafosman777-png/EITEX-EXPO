@@ -7,6 +7,7 @@ const cardSelector = [
   '.rate-grid article',
   '.sponsor-grid article',
   '.sponsor-logo-card',
+  '.visitor-pass',
   '.sector-grid article',
   '.audience-grid article',
   '.statement-card',

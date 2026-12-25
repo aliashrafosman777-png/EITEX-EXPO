@@ -8,7 +8,7 @@ import {
 const arabicDistrict = 'مصر الجديدة';
 
 export const en = {
-  nav: { home: 'Home', about: 'About', exhibition: 'Exhibition', programme: 'Programme', sponsor: 'Sponsor', contact: 'Contact', navigation: 'Main navigation', open: 'Open menu', close: 'Close menu', switchTo: 'Switch to Arabic' },
+  nav: { home: 'Home', about: 'About', exhibition: 'Exhibition', programme: 'Programme', sponsor: 'Sponsor', tickets: 'Tickets', contact: 'Contact', navigation: 'Main navigation', open: 'Open menu', close: 'Close menu', switchTo: 'Switch to Arabic' },
   event: eventDetails,
   home: {
     heroTitle: 'Egypt International', heroTravel: 'Travel & Tourism', heroExpo: 'Expo', explore: 'Explore the exhibition', viewProgramme: 'View the programme', date: 'Date', venue: 'Venue', location: 'Location', scroll: 'Follow the journey', scrollLabel: 'Scroll to discover EITEX',
@@ -26,7 +26,7 @@ export const en = {
 };
 
 export const ar: typeof en = {
-  nav: { home: 'الرئيسية', about: 'عن المعرض', exhibition: 'المعرض', programme: 'البرنامج', sponsor: 'الرعاية', contact: 'تواصل معنا', navigation: 'التنقل الرئيسي', open: 'افتح القائمة', close: 'أغلق القائمة', switchTo: 'التبديل إلى الإنجليزية' },
+  nav: { home: 'الرئيسية', about: 'عن المعرض', exhibition: 'المعرض', programme: 'البرنامج', sponsor: 'الرعاية', tickets: 'التذاكر', contact: 'تواصل معنا', navigation: 'التنقل الرئيسي', open: 'افتح القائمة', close: 'أغلق القائمة', switchTo: 'التبديل إلى الإنجليزية' },
   event: {
     ...eventDetails,
     name: 'إيتكس ٢٠٢٧',

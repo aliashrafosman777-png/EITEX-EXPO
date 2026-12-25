@@ -15,6 +15,7 @@ const leftLinks = [
 const rightLinks = [
   { key: 'programme', href: '/workshops' },
   { key: 'sponsor', href: '/sponsor' },
+  { key: 'tickets', href: '/tickets' },
 ] as const;
 
 const allLinks = [
@@ -88,7 +89,7 @@ export default function Navigation() {
             </div>
             <div className="h-8 w-8 xl:hidden" aria-hidden="true" />
 
-            <div className="hidden items-center gap-7 xl:flex">
+            <div className="hidden items-center gap-4 xl:flex 2xl:gap-6">
               {rightLinks.map((link) => (
                 <Link
                   key={link.href}

@@ -10,6 +10,7 @@ const footerLinks = [
   { key: 'exhibition', href: '/exhibition-halls' },
   { key: 'programme', href: '/workshops' },
   { key: 'sponsor', href: '/sponsor' },
+  { key: 'tickets', href: '/tickets' },
   { key: 'contact', href: '/contact' },
 ] as const;
 
