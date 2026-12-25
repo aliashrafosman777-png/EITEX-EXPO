@@ -1,7 +1,6 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
 import { useState } from 'react';
 import { useLanguage } from '@/components/LanguageProvider';
 import { visitorTickets } from '@/lib/visitor-tickets';
@@ -12,24 +11,12 @@ const labels = {
     intro: 'Three visitor passes for students, tourism professionals and business owners.',
     compare: 'Compare visitor tickets', ticketTitle: 'Choose your pass',
     currency: 'EGP', perPerson: 'per person', select: 'Select pass', selected: 'Selected',
-    checkout: 'Your ticket selection', empty: 'Select a pass to review your choice.',
-    comingSoon: 'Online checkout is coming soon.',
-    delivery: 'When booking opens, you’ll receive your entry QR code by email after your payment is confirmed.',
-    contact: 'Ask about tickets',
-    about: 'EITEX Expo brings together leaders and experts from tourism, travel, hospitality and aviation. Meet other professionals, build business partnerships and exchange experience.',
-    invitation: 'Be part of EITEX and grow your professional network.',
   },
   ar: {
     title: 'تذكرتك إلى', emphasis: 'معرض إيتكس.',
     intro: 'ثلاث فئات من تذاكر الحضور تناسب الطلاب والعاملين في قطاع السياحة وأصحاب الشركات.',
     compare: 'قارن تذاكر الحضور', ticketTitle: 'اختر تذكرتك',
     currency: 'جنيه مصري', perPerson: 'للفرد', select: 'اختر التذكرة', selected: 'تم الاختيار',
-    checkout: 'التذكرة التي اخترتها', empty: 'اختر تذكرة لمراجعة اختيارك.',
-    comingSoon: 'سيتاح الحجز الإلكتروني قريبًا.',
-    delivery: 'عند فتح الحجز، سيصلك رمز الدخول QR عبر البريد الإلكتروني بعد تأكيد الدفع.',
-    contact: 'استفسر عن التذاكر',
-    about: 'معرض إيتكس منصة تجمع رواد وخبراء قطاع السياحة والسفر والفنادق والطيران، وتوفر فرصًا للتواصل المهني وبناء الشراكات التجارية وتبادل الخبرات.',
-    invitation: 'كن جزءًا من إيتكس، ووسّع شبكة علاقاتك المهنية!',
   },
 };
 
@@ -38,7 +25,6 @@ type TicketId = (typeof visitorTickets)[number]['id'];
 export default function TicketsPage() {
   const { language, copy } = useLanguage();
   const [selectedId, setSelectedId] = useState<TicketId | null>(null);
-  const selected = visitorTickets.find((ticket) => ticket.id === selectedId);
   const page = labels[language];
   const { event } = copy;
   const prices = new Intl.NumberFormat(language === 'ar' ? 'ar-EG' : 'en-EG');
@@ -97,7 +83,7 @@ export default function TicketsPage() {
                     </ul>
                   </div>
                   <div className="visitor-pass-end">
-                    <button type="button" aria-pressed={active} aria-controls="visitor-selection"
+                    <button type="button" aria-pressed={active}
                       aria-describedby={titleId} onClick={() => setSelectedId(ticket.id)}>
                       <span>{active ? page.selected : page.select}</span><span aria-hidden="true">{active ? '✓' : '↗'}</span>
                     </button>
@@ -106,26 +92,6 @@ export default function TicketsPage() {
               );
             })}
           </div>
-
-          <div className="visitor-checkout">
-            <div>
-              <h3>{page.checkout}</h3>
-              <p id="visitor-selection" aria-live="polite">
-                {selected ? <>{selected[language].name} <span aria-hidden="true">·</span> {prices.format(selected.price)} {page.currency}</> : page.empty}
-              </p>
-            </div>
-            <div className="visitor-checkout-note">
-              <p><strong>{page.comingSoon}</strong> {page.delivery}</p>
-              <Link className="button-ink" href="/contact">{page.contact}</Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="visitor-outro">
-        <div className="site-container visitor-outro-layout">
-          <h2 className="content-title">{page.invitation}</h2>
-          <p>{page.about}</p>
         </div>
       </section>
     </main>
